@@ -1,79 +1,60 @@
 <div class="card">
-  <div class="card-header">Add stagiaire</div>
+  <div class="card-header">Nouvelle ressource</div>
 
   <div class="card-body">
     <form>
       <div class="form-group">
-        <label for="exampleFormControlInput1">id</label>
-        <input
-          type="number"
-          class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="le nom"
-          name="id"
-          [(ngModel)]="stagiaire.id"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="exampleFormControlInput1">nom</label>
+        <label>Nom de la ressource</label>
         <input
           type="text"
           class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="le Prenom"
-          name="nom"
-          [(ngModel)]="stagiaire.nom"
+          placeholder="Ex: Jean Dupont, ou Renault Clio..."
+          name="name"
+          [(ngModel)]="resource.name"
           required
         />
       </div>
 
       <div class="form-group">
-        <label for="exampleFormControlInput1">Prenom</label>
+        <label>Catégorie</label>
+        <select class="form-control" name="categoryId" [(ngModel)]="categoryId" (change)="onCategoryChange()">
+          <option [ngValue]="null" disabled selected>Choisir une catégorie...</option>
+          <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+        </select>
+      </div>
+      
+      <!-- DYNAMIC FORM FIELDS GENERATION -->
+      <div class="card mt-3 mb-3 bg-light" *ngIf="schemaFields.length > 0">
+        <div class="card-body">
+          <h5 class="card-title">Informations Spécifiques</h5>
+          <div class="form-group" *ngFor="let field of schemaFields">
+            <label>{{ field.label || field.name }}</label>
+            <input
+              [type]="field.type || 'text'"
+              class="form-control"
+              [name]="field.name"
+              [(ngModel)]="resource.customData[field.name]"
+              [required]="field.required || false"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-info mt-3" *ngIf="categoryId && schemaFields.length === 0">
+        Aucun champ dynamique n'est défini pour cette catégorie.
+      </div>
+
+      <div class="form-group">
+        <label>URL de l'image (Optionnel)</label>
         <input
           type="text"
           class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="le nom"
-          name="prenom"
-          [(ngModel)]="stagiaire.prenom"
+          name="photoUrl"
+          [(ngModel)]="resource.photoUrl"
+          placeholder="https://..."
         />
       </div>
 
-      <div class="form-group">
-        <label for="">Filere</label>
-        <input
-          type="number"
-          class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="le filiere"
-          [(ngModel)]="stagiaire.filiere.id_Filiere"
-          name="filiere.id_Filiere"
-        />
-      </div>
-      <div class="form-group">
-        <label for="">Image</label>
-        <input
-          [(ngModel)]="stagiaire.photo"
-          name="photo"
-          class="form-control"
-          type="file"
-          id="myFile"
-        />
-      </div>
-      <!-- 
-      <div class="form-group">
-        <label for="file">File</label>
-        <input
-          id="file"
-          type="file"
-          [(ngModel)]="stagiaire.photo"
-          class="form-control"
-          (change)="($event)"
-        />
-      </div> -->
-
-      <button (click)="PostSta()" type="button" class="btn btn-light">
+      <button (click)="PostResource()" type="button" class="btn btn-primary mt-3">
         Enregistrer
       </button>
     </form>

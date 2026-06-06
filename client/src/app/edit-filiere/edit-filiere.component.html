@@ -1,51 +1,54 @@
 <div class="card">
-  <div class="card-header">Edit filiere</div>
+  <div class="card-header">Éditer Catégorie</div>
 
   <div class="card-body">
     <form>
       <div class="form-group">
-        <label for="exampleFormControlInput1">ID</label>
+        <label>ID</label>
         <input
           type="number"
           class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="le nom"
-          name="id_Filiere"
-          [(ngModel)]="filiere.id_Filiere"
+          name="id"
+          [(ngModel)]="category.id"
+          readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="exampleFormControlInput1">Nom de la Filiere</label>
+        <label>Nom de la Catégorie</label>
         <input
           type="text"
           class="form-control"
-          id="exampleFormControlInput1"
-          placeholder="Filiere"
-          name="filiere"
-          [(ngModel)]="filiere.filiere"
+          placeholder="Nom de la catégorie"
+          name="name"
+          [(ngModel)]="category.name"
         />
       </div>
 
       <div class="form-group">
-        <label for="">Niveau</label>
-        <select
-          name="niveau"
-          [(ngModel)]="filiere.niveau"
-          class="form-select"
-          aria-label="Default select example"
-        >
-          <option value="" disabled selected hidden>
-            Rechercher Les Filieres
-          </option>
-          <option value="TS">TS</option>
-          <option value="T">T</option>
-          <option value="Q">Q</option>
-        </select>
+        <label>Description</label>
+        <textarea
+          class="form-control"
+          name="description"
+          placeholder="Description"
+          [(ngModel)]="category.description"
+        ></textarea>
       </div>
 
-      <button (click)="PutMethod()" type="button" class="btn btn-light">
-        Enregistrer
+      <div class="form-group">
+        <label>Schéma du Formulaire (JSON)</label>
+        <textarea
+          class="form-control"
+          rows="10"
+          name="formSchema"
+          placeholder='[{"name": "age", "label": "Âge", "type": "number", "required": true}]'
+          [(ngModel)]="category.formSchema"
+        ></textarea>
+        <small class="form-text text-muted">Ce schéma sera utilisé pour générer dynamiquement le formulaire des ressources de cette catégorie.</small>
+      </div>
+
+      <button (click)="PutMethod()" type="button" class="btn btn-primary mt-3">
+        Enregistrer les modifications
       </button>
     </form>
   </div>

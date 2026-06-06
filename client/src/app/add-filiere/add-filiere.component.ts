@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AddfiliereService } from '../services/addfiliere.service';
+import { CategoryService } from '../services/category.service';
+import { Category } from '../models/category';
 
 @Component({
   selector: 'app-add-filiere',
@@ -8,27 +9,18 @@ import { AddfiliereService } from '../services/addfiliere.service';
   styleUrls: ['./add-filiere.component.css'],
 })
 export class AddFiliereComponent implements OnInit {
-  filiere: any = {
-    id: '',
-    nom: '',
-    niveau: '',
+  category: Category = {
+    name: '',
+    description: '',
   };
 
-  List: any = [];
-
-  constructor(private AddF: AddfiliereService, private router: Router) {}
+  constructor(private categoryService: CategoryService, private router: Router) {}
 
   ngOnInit(): void {}
 
   PostMethod() {
-    this.AddF.AddFiliere(this.filiere).subscribe((item) => {
-      this.List = [item, ...this.List];
-      this.EmptyInput();
+    this.categoryService.create(this.category).subscribe(() => {
       this.router.navigate(['admin/filieres']);
     });
-  }
-
-  EmptyInput() {
-    this.filiere = '';
   }
 }

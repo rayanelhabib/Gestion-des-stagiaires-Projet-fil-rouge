@@ -1,34 +1,47 @@
-.form-outline {
-  margin: 0 auto;
-  display: block;
-  width: 500px;
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding: 1rem;
 }
 
-img{
-  margin: 0 auto;
-  display: block;
-  width: 19%;
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-lg);
 }
 
-
-.btn {
-  margin: 0 auto;
-  display: block;
-  width: 500px;
+.login-header h2 {
+  color: var(--text-dark);
+  font-size: 1.75rem;
 }
 
-form {
-  margin-top: 80px;
+.login-form .form-control {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  padding: 0.75rem 1rem;
 }
 
-h3 {
-  text-align: center;
-  text-transform: uppercase;
+.login-form .form-control:focus {
+  box-shadow: none;
+  border-color: var(--primary);
 }
 
-.alert {
-  margin: 0 auto;
-  display: block;
-  width: 30%;
-  margin-top: 50px;
+.login-form .input-group-text {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+.login-form .input-group:focus-within .input-group-text,
+.login-form .input-group:focus-within .form-control {
+  border-color: var(--primary);
+}
+
+.login-form .btn-primary {
+  padding: 0.8rem;
+  font-size: 1.05rem;
 }

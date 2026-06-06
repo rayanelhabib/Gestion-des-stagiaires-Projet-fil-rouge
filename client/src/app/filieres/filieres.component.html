@@ -1,6 +1,6 @@
 <body>
   <div class="card">
-    <div class="card-header">Rechercher des Filieres</div>
+    <div class="card-header">Rechercher des Catégories</div>
 
     <div class="card-body">
       <div class="input-group mb-3">
@@ -8,23 +8,12 @@
           [(ngModel)]="searchText"
           type="text"
           class="form-control"
-          placeholder="taper un mot cle"
+          placeholder="taper un mot clé"
           aria-label="Recipient's username"
           aria-describedby="basic-addon2"
         />
       </div>
-      <select
-        [(ngModel)]="searchText"
-        class="form-select"
-        aria-label="Default select example"
-      >
-        <option value="" disabled selected hidden>Rechercher Les Niveau</option>
-        <option value="TS">TS</option>
-        <option value="T">T</option>
-        <option value="Q">Q</option>
-        <option value="Licence">Licence</option>
-        <option value="Master">Master</option>
-      </select>
+
       <a
         *ngIf="authservices.hasRole('ADMIN')"
         [routerLink]="['/filieres/AddFiliere']"
@@ -36,22 +25,22 @@
           fontIcon="add"
         ></mat-icon>
 
-        Nouveau filiere</a
+        Nouvelle Catégorie</a
       >
     </div>
   </div>
 
   <div class="card" *ngIf="List.length > 0">
-    <div class="card-header">List des stagiaires</div>
+    <div class="card-header">Liste des catégories</div>
 
     <div class="card-body">
       <table class="table">
         <thead class="thead-dark">
           <tr>
-            <th scope="col">id</th>
-            <th scope="col">Nom de la filirere</th>
-            <th scope="col">niveau</th>
-            <th scope="col" *ngIf="authservices.hasRole('ADMIN')">actions</th>
+            <th scope="col">ID</th>
+            <th scope="col">Nom de la Catégorie</th>
+            <th scope="col">Description</th>
+            <th scope="col" *ngIf="authservices.hasRole('ADMIN')">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -62,23 +51,23 @@
                 | paginate: { itemsPerPage: parePage, currentPage: p }
             "
           >
-            <th>{{ data.id_Filiere }}</th>
-            <td>{{ data.filiere }}</td>
-            <td>{{ data.niveau }}</td>
+            <th>{{ data.id }}</th>
+            <td>{{ data.name }}</td>
+            <td>{{ data.description }}</td>
             <td class="btns" *ngIf="authservices.hasRole('ADMIN')">
-              <a [routerLink]="['/filieres/edit/' + data.id_Filiere]">
+              <a [routerLink]="['/filieres/edit/' + data.id]">
                 <mat-icon
                   aria-hidden="false"
-                  aria-label="Example home icon"
+                  aria-label="Update icon"
                   fontIcon="update"
                 ></mat-icon>
               </a>
 
-              <a (click)="DeleteFiliere(data.id_Filiere)">
+              <a (click)="DeleteCategory(data.id)" style="cursor: pointer;">
                 <mat-icon
                   aria-hidden="false"
                   class="delete"
-                  aria-label="Example home icon"
+                  aria-label="Delete icon"
                   fontIcon="delete"
                 ></mat-icon>
               </a>
@@ -94,7 +83,7 @@
   </div>
 
   <div *ngIf="List.length == 0" class="alert alert-secondary" role="alert">
-    Dosen't exist any stagiaire pour l'instant
+    Aucune catégorie n'existe pour l'instant
   </div>
 </body>
 

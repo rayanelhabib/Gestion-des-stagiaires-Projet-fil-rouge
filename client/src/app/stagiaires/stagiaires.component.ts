@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { AddStagiaireServiceService } from '../services/add-stagiaire-service.service';
+import { ResourceService } from '../services/resource.service';
 import { AuthenticationService } from '../services/authentication.service';
-import { DeleteStagiaireService } from '../services/delete-stagiaire.service';
+import { Resource } from '../models/resource';
 
 @Component({
   selector: 'app-stagiaires',
@@ -9,7 +9,7 @@ import { DeleteStagiaireService } from '../services/delete-stagiaire.service';
   styleUrls: ['./stagiaires.component.css'],
 })
 export class StagiairesComponent implements OnInit {
-  List: any = [];
+  List: Resource[] = [];
   searchText: any;
   searchSelect: any;
 
@@ -20,8 +20,7 @@ export class StagiairesComponent implements OnInit {
   parePage = 3;
 
   constructor(
-    private data: AddStagiaireServiceService,
-    private dataDelete: DeleteStagiaireService,
+    private resourceService: ResourceService,
     public authservices: AuthenticationService
   ) {}
 
@@ -30,22 +29,18 @@ export class StagiairesComponent implements OnInit {
   }
 
   Get() {
-    this.data.getStagiaire().subscribe((result) => {
+    this.resourceService.getAll().subscribe((result) => {
       this.List = result;
       console.log(result);
     });
   }
 
-  DeleteStagiaire(id: number) {
-    this.dataDelete.Deletemethod(id).subscribe(() => {
-      this.List = this.List.filter((item: { id: number }) => item.id !== id);
-      alert(' are you sure  you want to delete it');
-      console.log('from delete');
-    });
+  DeleteResource(id: number | undefined) {
+    if (id !== undefined) {
+      this.resourceService.delete(id).subscribe(() => {
+        this.List = this.List.filter((item) => item.id !== id);
+        alert('Êtes-vous sûr de vouloir supprimer cette ressource ?');
+      });
+    }
   }
-
-  // open() {
-  //   const modalRef = this.modalService.open(NgbdModalContent);
-  //   modalRef.componentInstance.name = 'World';
-  // }
 }

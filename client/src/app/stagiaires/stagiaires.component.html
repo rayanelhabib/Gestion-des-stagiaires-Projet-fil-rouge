@@ -1,16 +1,16 @@
 <body>
   <div class="card">
-    <div class="card-header">Rechercher des stagiaires</div>
+    <div class="card-header">Rechercher des ressources</div>
 
     <div class="card-body">
       <div class="form-group">
         <input
-          type="email"
+          type="text"
           class="form-control"
           id="exampleInputEmail1"
           aria-describedby="emailHelp"
           [(ngModel)]="searchText"
-          placeholder="taper un mots-clés"
+          placeholder="taper un mot-clé"
         />
       </div>
 
@@ -25,53 +25,53 @@
           aria-label="Example home icon"
           fontIcon="add"
         ></mat-icon>
-        Nouveau stagiaire</a
+        Nouvelle ressource</a
       >
     </div>
   </div>
 
   <div class="card" *ngIf="List.length > 0">
-    <div class="card-header">List des stagiaires</div>
+    <div class="card-header">Liste des ressources</div>
 
     <div class="card-body">
       <table class="table">
         <thead class="thead-dark">
           <tr>
-            <th scope="col">id</th>
-            <th scope="col">nom</th>
-            <th scope="col">prenom</th>
-            <th scope="col">filiere</th>
-            <th scope="col">photo</th>
-            <th scope="col" *ngIf="authservices.hasRole('ADMIN')">actions</th>
+            <th scope="col">ID</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Catégorie</th>
+            <th scope="col">Données Dynamiques (JSON)</th>
+            <th scope="col">Photo</th>
+            <th scope="col" *ngIf="authservices.hasRole('ADMIN')">Actions</th>
           </tr>
         </thead>
         <tbody>
           <tr
             *ngFor="
-              let user of List
+              let resource of List
                 | filter: searchText
                 | paginate: { itemsPerPage: parePage, currentPage: p }
             "
           >
-            <td>{{ user.id }}</td>
-            <td>{{ user.nom }}</td>
-            <td>{{ user.prenom }}</td>
-            <td>{{ user.filiere.id_Filiere }}</td>
-            <td><img src="{{ user.photo }}" alt="image" /></td>
+            <td>{{ resource.id }}</td>
+            <td>{{ resource.name }}</td>
+            <td>{{ resource.category?.name }}</td>
+            <td><pre>{{ resource.customData | json }}</pre></td>
+            <td><img *ngIf="resource.photoUrl" src="{{ resource.photoUrl }}" alt="image" width="50" /></td>
             <td class="btns" *ngIf="authservices.hasRole('ADMIN')">
-              <a [routerLink]="['/stagiaire/edit/' + user.id]">
+              <a [routerLink]="['/stagiaire/edit/' + resource.id]">
                 <mat-icon
                   aria-hidden="false"
-                  aria-label="Example home icon"
+                  aria-label="Update icon"
                   fontIcon="update"
                 ></mat-icon>
               </a>
 
-              <a (click)="DeleteStagiaire(user.id)">
+              <a (click)="DeleteResource(resource.id)" style="cursor: pointer;">
                 <mat-icon
                   aria-hidden="false"
                   class="delete"
-                  aria-label="Example home icon"
+                  aria-label="Delete icon"
                   fontIcon="delete"
                 ></mat-icon>
               </a>
@@ -87,7 +87,7 @@
   </div>
 
   <div *ngIf="List.length == 0" class="alert alert-secondary" role="alert">
-    Dosen't exist any stagiaire pour l'instant
+    Aucune ressource trouvée pour l'instant.
   </div>
 </body>
 

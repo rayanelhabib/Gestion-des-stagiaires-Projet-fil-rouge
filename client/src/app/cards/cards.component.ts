@@ -1,8 +1,8 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { Component, OnInit } from '@angular/core';
 import { Route, Router } from '@angular/router';
-import { AddStagiaireServiceService } from '../services/add-stagiaire-service.service';
-import { AddfiliereService } from '../services/addfiliere.service';
+import { ResourceService } from '../services/resource.service';
+import { CategoryService } from '../services/category.service';
 import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
@@ -13,8 +13,8 @@ import { AuthenticationService } from '../services/authentication.service';
 export class CardsComponent implements OnInit {
   constructor(
     private router: Router,
-    public stagiaire: AddStagiaireServiceService,
-    public filiere: AddfiliereService,
+    public resourceService: ResourceService,
+    public categoryService: CategoryService,
     public User: AuthenticationService
   ) {}
 
@@ -35,7 +35,7 @@ export class CardsComponent implements OnInit {
   ListU: any = [];
 
   getData() {
-    this.stagiaire.getStagiaire().subscribe((result) => {
+    this.resourceService.getAll().subscribe((result) => {
       this.List = result;
     });
   }
@@ -57,7 +57,7 @@ export class CardsComponent implements OnInit {
   }
 
   getDataFiliere() {
-    this.filiere.Get().subscribe((result) => {
+    this.categoryService.getAll().subscribe((result) => {
       this.ListF = result;
     });
   }

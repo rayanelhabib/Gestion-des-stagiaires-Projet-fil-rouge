@@ -15,6 +15,9 @@ import { AdminTemplateComponent } from './admin-template/admin-template.componen
 import { AuthenticationGuard } from './guards/authentication.guard';
 // import { CardsComponent } from './cards/cards.component';
 
+import { OrganizationsComponent } from './organizations/organizations.component';
+import { RolesComponent } from './roles/roles.component';
+
 const routes: Routes = [
  
   { path: 'stagiaire/edit/:id', component: EditerComponent  },
@@ -28,6 +31,8 @@ const routes: Routes = [
     { path: 'cards', component: CardsComponent  },
     { path: 'stagiaire', component: StagiairesComponent  },
     { path: 'filieres', component: FilieresComponent},
+    { path: 'organizations', component: OrganizationsComponent },
+    { path: 'roles', component: RolesComponent },
   ] },
 
 ];

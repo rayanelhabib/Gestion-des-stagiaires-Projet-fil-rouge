@@ -1,6 +1,9 @@
-import { Component, OnInit, EventEmitter } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AddStagiaireServiceService } from '../services/add-stagiaire-service.service';
+import { ResourceService } from '../services/resource.service';
+import { CategoryService } from '../services/category.service';
+import { Resource } from '../models/resource';
+import { Category } from '../models/category';
 
 @Component({
   selector: 'app-add-stagiaire',
@@ -8,47 +11,53 @@ import { AddStagiaireServiceService } from '../services/add-stagiaire-service.se
   styleUrls: ['./add-stagiaire.component.css'],
 })
 export class AddStagiaireComponent implements OnInit {
-  List: any = [];
-
-  stagiaire: any = {
-    id: '',
-    nom: '',
-    prenom: '',
-    filiere: {
-      id_Filiere: '',
-    },
-    photo: '',
+  resource: Resource = {
+    name: '',
+    photoUrl: '',
+    category: { id: 0, name: '', description: '' },
+    customData: {}
   };
+  
+  categories: Category[] = [];
+  selectedCategory: Category | null = null;
+  schemaFields: any[] = [];
+  categoryId: number | null = null;
 
   constructor(
-    private dataADD: AddStagiaireServiceService,
+    private resourceService: ResourceService,
+    private categoryService: CategoryService,
     private router: Router
   ) {}
 
-  ngOnInit(): void {}
-
-  onFileChange(event: any) {
-    if (event.target.files.length > 0) {
-      const file = event.target.files[0];
-      this.stagiaire.patchValue({
-        fileSource: file,
-      });
-    }
-  }
-
-  PostSta() {
-    // const dataADD = new FormData();
-    // // dataADD.append('file', this.stagiaire.photo?.value);
-    // dataADD.append('file', 'assets/5907.jpg');
-    // console.log(dataADD);
-    this.dataADD.PostStagiaire(this.stagiaire).subscribe((item) => {
-      this.List = [item, ...this.List];
-      this.EmptyInput();
-      this.router.navigate(['admin/stagiaire']);
+  ngOnInit(): void {
+    this.categoryService.getAll().subscribe((cats) => {
+      this.categories = cats;
     });
   }
 
-  EmptyInput() {
-    this.stagiaire = '';
+  onCategoryChange() {
+    this.selectedCategory = this.categories.find(c => c.id == this.categoryId) || null;
+    this.schemaFields = [];
+    this.resource.customData = {}; // reset custom data
+    
+    if (this.selectedCategory && this.selectedCategory.formSchema) {
+      try {
+        this.schemaFields = JSON.parse(this.selectedCategory.formSchema);
+      } catch (e) {
+        console.error("Erreur de parsing du schéma JSON", e);
+      }
+    }
+  }
+
+  PostResource() {
+    if (this.categoryId) {
+       this.resource.category = { id: this.categoryId, name: '', description: '' };
+    } else {
+       delete this.resource.category;
+    }
+
+    this.resourceService.create(this.resource).subscribe(() => {
+      this.router.navigate(['admin/stagiaire']);
+    });
   }
 }

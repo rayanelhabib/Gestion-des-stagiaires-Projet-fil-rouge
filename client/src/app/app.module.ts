@@ -26,6 +26,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AdminTemplateComponent } from './admin-template/admin-template.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatBadgeModule} from '@angular/material/badge';
+import { OrganizationsComponent } from './organizations/organizations.component';
+import { RolesComponent } from './roles/roles.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +46,8 @@ import {MatBadgeModule} from '@angular/material/badge';
     FooterComponent,
     CardsComponent,
     AdminTemplateComponent,
+    OrganizationsComponent,
+    RolesComponent,
     
     
     

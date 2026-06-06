@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-admin-template',
@@ -6,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./admin-template.component.css'],
 })
 export class AdminTemplateComponent implements OnInit {
-  constructor() {}
+  constructor(public authservice: AuthenticationService) {}
 
   ngOnInit(): void {}
 }

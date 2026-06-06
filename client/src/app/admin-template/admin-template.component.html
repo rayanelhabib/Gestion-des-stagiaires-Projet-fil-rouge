@@ -1,2 +1,62 @@
-<app-header></app-header>
-<router-outlet></router-outlet>
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <i class="bi bi-hexagon-fill"></i>
+      </div>
+      <h2>SaaS Admin</h2>
+    </div>
+    
+    <div class="sidebar-menu">
+      <p class="menu-label">MENU PRINCIPAL</p>
+      <ul class="sidebar-nav">
+        <li>
+          <a routerLink="cards" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="bi bi-grid-1x2"></i> Tableau de bord
+          </a>
+        </li>
+        <li>
+          <a routerLink="organizations" routerLinkActive="active">
+            <i class="bi bi-building"></i> Entreprises
+          </a>
+        </li>
+        <li>
+          <a routerLink="roles" routerLinkActive="active">
+            <i class="bi bi-shield-lock"></i> Rôles
+          </a>
+        </li>
+      </ul>
+
+      <p class="menu-label mt-4">GESTION DE DONNÉES</p>
+      <ul class="sidebar-nav">
+        <li>
+          <a routerLink="filieres" routerLinkActive="active">
+            <i class="bi bi-folder2-open"></i> Catégories
+          </a>
+        </li>
+        <li>
+          <a routerLink="stagiaire" routerLinkActive="active">
+            <i class="bi bi-box-seam"></i> Ressources
+          </a>
+        </li>
+      </ul>
+
+      <ul class="sidebar-nav mt-auto" *ngIf="authservice.hasRole('ADMIN')">
+        <li class="mt-4">
+          <a routerLink="utilisateur" routerLinkActive="active">
+            <i class="bi bi-people"></i> Utilisateurs
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <app-header></app-header>
+    <main class="content-area">
+      <div class="container-fluid py-4 px-4">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
